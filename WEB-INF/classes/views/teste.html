@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.js"
+        integrity="sha256-H+K7U5CnXl1h5ywQfKtSj8PCmoN9aaq30gDh27Xc0jk=" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.3.1/jspdf.umd.min.js"></script>
+</head>
+
+<body>
+    <script>
+        var codigo = "03399114067010000041684207801014786750000047273";
+        Date.prototype.addDays = function (days) {
+            var date = new Date(this.valueOf());
+            date.setDate(date.getDate() + days);
+            return date;
+        }
+        var bancos = {};
+        bancos[104] = "Caixa Econômica Federal";
+        bancos[260] = "NuConta";
+        bancos[654] = "Banco AJ Renner";
+        bancos[218] = "Banco Bonsucesso";
+        bancos[237] = "Banco Bradesco";
+        bancos[208] = "Banco BTG Pactual";
+        bancos[44] = "Banco BVA";
+        bancos[241] = "Banco Clássico";
+        bancos[229] = "Banco Cruzeiro do Sul";
+        bancos[3] = "Banco da Amazônia";
+        bancos[707] = "Banco Daycoval";
+        bancos[250] = "Banco de Crédito e Varejo (BCV)";
+        bancos[24] = "Banco de Pernambuco";
+        bancos[1] = "Banco do Brasil";
+        bancos[37] = "Banco do Estado do Pará";
+        bancos[29] = "Banco do Estado do Rio de Janeiro";
+        bancos[41] = "Banco do Estado do Rio Grande do Sul";
+        bancos[4] = "Banco do Nordeste do Brasil";
+        bancos[734] = "Banco Gerdau";
+        bancos[604] = "Banco Industrial do Brasil";
+        bancos[77] = "Banco Inter";
+        bancos[74] = "Banco J. Safra";
+        bancos[79] = "Banco JBS";
+        bancos[65] = "Banco Lemon";
+        bancos[600] = "Banco Luso Brasileiro";
+        bancos[746] = "Banco Modal";
+        bancos[66] = "Banco Morgan Stanley";
+        bancos[735] = "Banco Neon";
+        bancos[212] = "Banco Original";
+        bancos[72] = "Banco Rural Mais";
+        bancos[422] = "Banco Safra";
+        bancos[33] = "Banco Santander";
+        bancos[749] = "Banco Simples";
+        bancos[464] = "Banco Sumitomo Mitsui Brasileiro";
+        bancos[82] = "Banco Topázio";
+        bancos[634] = "Banco Triângulo";
+        bancos[655] = "Banco Votorantim";
+        bancos[610] = "Banco VR";
+        bancos[119] = "Banco Western Union do Brasil";
+        bancos[336] = "C6 Bank";
+        bancos[477] = "Citibank";
+        bancos[62] = "Hipercard Banco Múltiplo";
+        bancos[341] = "Itaú Unibanco";
+
+        function dataAtualFormatada(data) {
+            let dia = data.getDate().toString(),
+                diaF = (dia.length == 1) ? '0' + dia : dia,
+                mes = (data.getMonth() + 1).toString(), //+1 pois no getMonth Janeiro começa com zero.
+                mesF = (mes.length == 1) ? '0' + mes : mes,
+                anoF = data.getFullYear();
+            return diaF + "/" + mesF + "/" + anoF;
+        }
+
+        function getValor(codigo) {
+            let lastcod = parseInt(codigo.slice(-10)) + "";
+            return lastcod.substring(0, lastcod.length - 2) + "," + lastcod.slice(-2);
+        }
+
+        function getDataVencimento(codigo) {
+            let lastcod = codigo.slice(-14).substring(0, 4);
+            let date = new Date("10/07/1997");
+            date = date.addDays(parseInt(lastcod));
+            return dataAtualFormatada(date);
+        }
+
+        function getBanco(codigo){
+            let cod = codigo.substring(0,3);
+            return bancos[parseInt(cod)];
+        }
+
+        function getInfor(codigo) {
+            return {
+                banco:getBanco(codigo),
+                dataVencimento: getDataVencimento(codigo),
+                valor: getValor(codigo)
+            }
+        }
+        console.log(getInfor(codigo));
+
+    </script>
+</body>
+
+</html>

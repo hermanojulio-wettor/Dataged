@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Context antiJARLocking="true" path="/dataged" reloadable="true">
+    <Resources>
+       <!-- <PreResources base="H://ARQUIVOS_APP_JAVA" className="org.apache.catalina.webresources.DirResourceSet" webAppMount="/userfiles" /> -->
+   </Resources>
+   <Valve className="org.apache.catalina.valves.RemoteAddrValve"  allow=".*" />
+</Context>
